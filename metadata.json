@@ -1,0 +1,8 @@
+{
+  "name": "Tinca Nova - Smażalnia Ryb",
+  "description": "Premium maritime seafood restaurant in Pszów. Fresh fish, elegant atmosphere, and traditional flavors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
