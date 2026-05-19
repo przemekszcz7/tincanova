@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { 
   Phone, 
   MapPin, 
@@ -39,7 +39,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -56,7 +56,7 @@ const Navbar = () => {
           className="flex items-center gap-4 cursor-pointer"
         >
           <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center p-0.5 overflow-hidden shadow-lg border border-white/20">
-            <img src="https://i.postimg.cc/0yGC30Jh/615940896-1537040058276480-2955132922159609641-n.jpg" alt="Logo" className="w-full h-full object-cover rounded-full" />
+            <img src="https://i.postimg.cc/0yGC30Jh/615940896-1537040058276480-2955132922159609641-n.jpg" alt="Logo" loading="lazy" className="w-full h-full object-cover rounded-full" />
           </div>
           <div className="flex flex-col">
             <span className="font-display text-2xl font-bold tracking-tight text-white leading-none">Tinca Nova</span>
@@ -99,7 +99,7 @@ const SectionTitle = ({ label, title, light = false }: { label: string, title: s
     <motion.p 
       initial={{ opacity: 0, x: -20 }}
       whileInView={{ opacity: 1, x: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, margin: "-50px" }}
       className={`section-label mb-4 ${light ? 'text-white/70' : 'text-blue'}`}
     >
       ~ {label}
@@ -107,7 +107,7 @@ const SectionTitle = ({ label, title, light = false }: { label: string, title: s
     <motion.h2 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
+      viewport={{ once: true, margin: "-50px" }}
       className={`text-4xl md:text-6xl font-display font-semibold leading-tight ${light ? 'text-white' : 'text-text'}`}
     >
       {title}
@@ -127,9 +127,9 @@ export default function App() {
         {/* Background Overlay with Parallax style */}
         <div className="absolute inset-0 z-0 scale-110">
           <motion.div 
-            initial={{ scale: 1.1 }}
+            initial={{ scale: 1.05 }}
             animate={{ scale: 1 }}
-            transition={{ duration: 10, repeat: Infinity, repeatType: "reverse", ease: "easeInOut" }}
+            transition={{ duration: 2, ease: "easeOut" }}
             className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=2670&auto=format&fit=crop')] bg-cover bg-center opacity-30"
           ></motion.div>
           <div className="absolute inset-0 bg-gradient-to-b from-bg-dark/60 via-bg-dark/40 to-bg-dark"></div>
@@ -149,7 +149,7 @@ export default function App() {
                   transition={{ delay: 0.5, duration: 1 }}
                   className="h-px bg-gold/50 self-center"
                 ></motion.div>
-                <p className="font-mono text-white/50 uppercase tracking-[0.5em] px-6 text-xs">EST. 2021 • PSZÓW</p>
+                <p className="font-mono text-white/50 uppercase tracking-[0.5em] px-6 text-xs">PSZÓW</p>
                 <motion.div 
                    initial={{ width: 0 }}
                    animate={{ width: 100 }}
@@ -222,7 +222,7 @@ export default function App() {
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-100px" }}
               className="mb-14 md:text-right"
             >
               <p className="font-accent text-gold text-3xl mb-2">Polecane przez Szefa</p>
@@ -237,18 +237,20 @@ export default function App() {
               "https://i.postimg.cc/xdjNjW6Q/525901141-1383563840290770-766519804517820311-n.jpg"
             ].map((img, idx) => (
               <motion.div 
-                key={idx}
-                initial={{ opacity: 0, y: 50 }}
+                key={`fish-${idx}`}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: idx * 0.2 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
                 className="group relative"
               >
-                <div className="premium-card overflow-hidden h-full flex flex-col bg-white p-2">
+                <div className="premium-card overflow-hidden h-full flex flex-col bg-white p-2 will-change-transform">
                   <div className="relative overflow-hidden rounded-[1.5rem]">
                     <img 
                       src={img} 
                       alt={`Ryba ${idx + 1}`} 
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-auto block transition-transform duration-1000 group-hover:scale-110" 
                     />
                     <div className="absolute inset-0 bg-blue/10 opacity-0 group-hover:opacity-100 transition-all"></div>
@@ -282,12 +284,12 @@ export default function App() {
               { text: "Miejsce odkryte przypadkiem, a stało się naszą ulubioną przystanią. Sandacz z surówkami to po prostu poezja smaku. Polecam każdemu!", author: "Zadowolony Klient" }
             ].map((review, idx) => (
               <motion.div 
-                key={idx}
+                key={`review-${idx}`}
                 initial={{ opacity: 0, scale: 0.9 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: idx * 0.15 }}
-                className="glass p-12 rounded-[2.5rem] relative group border-white/5"
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="glass p-12 rounded-[2.5rem] relative group border-white/5 will-change-transform"
               >
                 <div className="absolute -top-6 left-12 w-12 h-12 bg-gold flex items-center justify-center rounded-2xl shadow-lg shadow-gold/20">
                   <Quote size={24} className="text-white" />
@@ -349,14 +351,17 @@ export default function App() {
               "https://i.postimg.cc/2S54cNrD/694101057-1638959664751185-3177050144790498995-n.jpg"
             ].map((img, idx) => (
               <motion.div 
-                key={idx}
+                key={`deser-${idx}`}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.2 }}
-                className="rounded-[2.5rem] overflow-hidden shadow-2xl relative group bg-white p-2"
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: idx * 0.1 }}
+                className="rounded-[2.5rem] overflow-hidden shadow-2xl relative group bg-white p-2 will-change-transform"
               >
                 <img 
                   src={img} 
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-auto block rounded-[2rem]" 
                   alt={`Deser ${idx + 1}`} 
                 />
@@ -500,13 +505,8 @@ export default function App() {
           
           <div className="w-full h-px bg-white/5 mt-24 mb-12"></div>
           
-          <div className="flex flex-col md:flex-row justify-between items-center gap-8 text-white/30 text-[10px] font-mono tracking-widest uppercase">
+          <div className="flex flex-col md:flex-row justify-center items-center gap-8 text-white/30 text-[10px] font-mono tracking-widest uppercase">
             <p>© 2026 Smażalnia Ryb Tinca Nova. Wszystkie prawa zastrzeżone.</p>
-            <div className="flex gap-10">
-              <a href="#" className="hover:text-gold transition-colors">Prywatność</a>
-              <a href="#" className="hover:text-gold transition-colors">Cookies</a>
-              <a href="#" className="hover:text-gold transition-colors">Realizacja</a>
-            </div>
           </div>
         </div>
 
